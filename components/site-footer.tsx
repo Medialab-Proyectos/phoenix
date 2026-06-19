@@ -62,9 +62,8 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/45 md:flex-row">
+        <div className="mt-12 flex justify-center border-t border-white/10 pt-6 text-sm text-white/45 md:justify-start">
           <p>© {new Date().getFullYear()} MegaLogic Phoenix. Todos los derechos reservados.</p>
-          <p>Propuesta para América Móvil</p>
         </div>
       </div>
     </footer>

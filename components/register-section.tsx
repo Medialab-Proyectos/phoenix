@@ -93,6 +93,10 @@ export function RegisterSection() {
                   <Field id="correo" label="Correo" type="email" placeholder="nombre@empresa.com" />
                   <Field id="telefono" label="Teléfono" type="tel" placeholder="+52 55 0000 0000" />
                 </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field id="pais" label="Pais" placeholder="Mexico" />
+                  <Field id="puesto" label="Puesto" placeholder="Coordinador de operaciones" />
+                </div>
                 <div className="grid gap-2">
                   <Label htmlFor="mensaje" className="text-sm text-white/70">
                     ¿Qué necesitas registrar o controlar?
