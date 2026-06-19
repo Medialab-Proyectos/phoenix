@@ -1,9 +1,11 @@
 import { SiteHeader } from "@/components/site-header"
 import { HeroSection } from "@/components/hero-section"
-import { StepsSection } from "@/components/steps-section"
+import { StatsSection } from "@/components/stats-section"
 import { SolutionSection } from "@/components/solution-section"
+import { PlatformSection } from "@/components/platform-section"
+import { AppSection } from "@/components/app-section"
 import { BenefitsSection } from "@/components/benefits-section"
-import { ContactSection } from "@/components/contact-section"
+import { RegisterSection } from "@/components/register-section"
 import { SiteFooter } from "@/components/site-footer"
 
 export default function Page() {
@@ -12,10 +14,12 @@ export default function Page() {
       <SiteHeader />
       <main>
         <HeroSection />
-        <StepsSection />
+        <StatsSection />
         <SolutionSection />
+        <PlatformSection />
+        <AppSection />
         <BenefitsSection />
-        <ContactSection />
+        <RegisterSection />
       </main>
       <SiteFooter />
     </div>

@@ -1,88 +1,81 @@
-import { ShieldCheck, Snowflake, Wifi, Plug, MonitorSmartphone, RefreshCw } from "lucide-react"
+import { Flame, PhoneCall, FileWarning, MapPinOff, ArrowRight, Radio, FileCheck2, Satellite } from "lucide-react"
+import { Reveal } from "@/components/reveal"
 
-const services = [
-  {
-    icon: ShieldCheck,
-    title: "Alarmas y seguridad",
-    desc: "Cámaras, matafuegos y sistemas de seguridad bajo control.",
-  },
-  {
-    icon: Snowflake,
-    title: "Aires y ascensores",
-    desc: "Mantenimientos preventivos y correctivos programados.",
-  },
-  {
-    icon: Wifi,
-    title: "Internet y fibra óptica",
-    desc: "Instalaciones de internet, televisión y fibra óptica.",
-  },
-  {
-    icon: Plug,
-    title: "Instalaciones eléctricas",
-    desc: "Trabajos eléctricos con trazabilidad completa.",
-  },
+const before = [
+  { icon: PhoneCall, text: "Avances que viven en llamadas, chats y mensajes sueltos." },
+  { icon: FileWarning, text: "Planillas en papel, fotos perdidas y reportes que tardan días." },
+  { icon: MapPinOff, text: "Cero visibilidad de dónde está cada cuadrilla ahora mismo." },
 ]
 
-const features = [
-  {
-    icon: MonitorSmartphone,
-    title: "Plataforma web + app móvil",
-    desc: "Portal de BackOffice para gestión centralizada y app para las cuadrillas en campo.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Sincronización automática",
-    desc: "La información se carga en tiempo real desde los sitios de trabajo.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Asignación inteligente",
-    desc: "Las cuadrillas se asignan según recorridos más eficientes y geolocalización.",
-  },
+const after = [
+  { icon: Radio, text: "Cada avance se reporta en vivo desde la app, con o sin señal." },
+  { icon: FileCheck2, text: "Evidencia, firma, QR y coordenadas en cada cierre, auditables." },
+  { icon: Satellite, text: "Mapa en tiempo real de cuadrillas, rutas y órdenes vencidas." },
 ]
 
 export function SolutionSection() {
   return (
-    <section id="solucion" className="relative border-t border-border/60 py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Una solución integral</p>
-          <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight md:text-4xl">
-            Automatiza y resuelve todas tus necesidades operativas
+    <section id="problema" className="relative overflow-hidden bg-[#fffaf4] py-20 md:py-28">
+      <div className="section-shell relative">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#f25a1d]">El reto en campo</p>
+          <h2 className="mt-3 text-balance text-3xl font-black leading-tight md:text-5xl">
+            De las cenizas operativas a una operación que vuela.
           </h2>
-          <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-            Phoenix se adapta a cualquier rubro de servicios de campo, de forma ágil, configurable e intuitiva.
+          <p className="mt-4 leading-7 text-muted-foreground">
+            La operación de cuadrillas se apaga entre datos dispersos y validaciones lentas. Phoenix la enciende de
+            nuevo: ordena el dato en su origen y lo vuelve control en tiempo real.
           </p>
+        </Reveal>
+
+        <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-[1fr_auto_1fr]">
+          {/* Antes */}
+          <Reveal className="rounded-[28px] border border-black/8 bg-white p-7 shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full bg-black/5 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Antes
+            </div>
+            <div className="mt-6 grid gap-4">
+              {before.map((item) => (
+                <div key={item.text} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-black/5 text-muted-foreground">
+                    <item.icon className="size-4.5" />
+                  </span>
+                  <p className="leading-7 text-muted-foreground">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          {/* Arrow / flame */}
+          <Reveal delay={120} className="hidden items-center justify-center lg:flex">
+            <div className="animate-glow-pulse flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-[#ff8a3d] to-[#e0410d] text-white shadow-[0_0_40px_-6px_rgba(242,90,29,0.8)]">
+              <Flame className="size-7" />
+            </div>
+          </Reveal>
+
+          {/* Después */}
+          <Reveal delay={200} className="card-lift rounded-[28px] border border-[#f25a1d]/25 bg-gradient-to-br from-white to-[#fff1e8] p-7 shadow-[0_24px_70px_-40px_rgba(242,90,29,0.6)]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#f25a1d]/12 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#f25a1d]">
+              Con Phoenix
+            </div>
+            <div className="mt-6 grid gap-4">
+              {after.map((item) => (
+                <div key={item.text} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#152f37] text-[#ffb15c]">
+                    <item.icon className="size-4.5" />
+                  </span>
+                  <p className="font-medium leading-7 text-foreground">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
-        {/* Rubros */}
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s) => (
-            <div
-              key={s.title}
-              className="group rounded-2xl border border-border/60 bg-card/60 p-5 transition-colors hover:border-primary/50"
-            >
-              <div className="flex size-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                <s.icon className="size-5" />
-              </div>
-              <h3 className="mt-4 font-semibold">{s.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Capacidades clave */}
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {features.map((f) => (
-            <div key={f.title} className="rounded-2xl border border-border/60 bg-card/40 p-6">
-              <div className="flex size-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                <f.icon className="size-5" />
-              </div>
-              <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
-            </div>
-          ))}
-        </div>
+        <Reveal delay={120} className="mt-10 flex justify-center lg:hidden">
+          <a href="#plataforma" className="inline-flex items-center gap-2 text-sm font-semibold text-[#f25a1d]">
+            Ver la plataforma <ArrowRight className="size-4" />
+          </a>
+        </Reveal>
       </div>
     </section>
   )

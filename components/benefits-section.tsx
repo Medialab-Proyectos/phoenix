@@ -1,61 +1,63 @@
-import Image from "next/image"
-import { Fuel, Package, AlertTriangle } from "lucide-react"
+import { Clock3, TrendingDown, BadgeCheck, Leaf, Bell, Gauge } from "lucide-react"
+import { Reveal } from "@/components/reveal"
 
 const benefits = [
   {
-    icon: Fuel,
-    title: "Ahorro de combustible",
-    stat: "-15%",
-    desc: "Ahorra hasta un 15% en combustible con recorridos optimizados.",
+    icon: Clock3,
+    title: "Menos persecución de información",
+    text: "Estados, evidencias y responsables visibles al instante: menos llamadas, menos retrabajo.",
   },
   {
-    icon: Package,
-    title: "Gestión de inventario",
-    stat: "-20%",
-    desc: "Reduce un 20% los costos con gestión eficiente de equipos y materiales.",
+    icon: TrendingDown,
+    title: "Menos fugas operativas",
+    text: "Materiales, rutas y cierres quedan registrados con trazabilidad de extremo a extremo.",
   },
   {
-    icon: AlertTriangle,
-    title: "Reducción de errores",
-    stat: "+ Calidad",
-    desc: "Mejora los tiempos de respuesta y reduce los errores operativos.",
+    icon: BadgeCheck,
+    title: "Más confianza en cada cierre",
+    text: "Informes, historial y evidencia validan el servicio realizado ante el cliente.",
+  },
+  {
+    icon: Bell,
+    title: "Cumplimiento de ANS",
+    text: "Alertas preventivas y seguimiento de SLA para mitigar retrasos antes de que ocurran.",
+  },
+  {
+    icon: Gauge,
+    title: "Decisiones con datos",
+    text: "KPIs automáticos y rankings de desempeño listos para supervisión y dirección.",
+  },
+  {
+    icon: Leaf,
+    title: "Operación más sustentable",
+    text: "Menos papel y procesos digitales auditables entre todas las áreas de la empresa.",
   },
 ]
 
 export function BenefitsSection() {
   return (
-    <section id="beneficios" className="relative overflow-hidden border-t border-border/60 py-16 md:py-24">
-      <Image
-        src="/phoenix-art.png"
-        alt=""
-        aria-hidden="true"
-        width={600}
-        height={600}
-        className="pointer-events-none absolute -right-20 -top-10 h-[420px] w-auto opacity-25"
-      />
-      <div className="relative mx-auto max-w-6xl px-4 md:px-6">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Beneficios y resultados</p>
-          <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight md:text-4xl">
-            Diseñado para resolver los desafíos reales de tu operación
+    <section id="resultados" className="relative overflow-hidden bg-white py-20 md:py-28">
+      <div className="section-shell relative">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#f25a1d]">Resultados</p>
+          <h2 className="mt-3 text-balance text-3xl font-black leading-tight md:text-5xl">
+            Lo que cambia cuando el dato ordena la operación.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {benefits.map((b) => (
-            <div
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {benefits.map((b, i) => (
+            <Reveal
               key={b.title}
-              className="rounded-2xl border border-border/60 bg-card/70 p-6 backdrop-blur-sm"
+              delay={(i % 3) * 90}
+              className="card-lift group rounded-2xl border border-black/8 bg-[#fffaf4] p-6 hover:border-[#f25a1d]/30 hover:shadow-[0_24px_60px_-40px_rgba(242,90,29,0.6)]"
             >
-              <div className="flex items-center justify-between">
-                <div className="flex size-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                  <b.icon className="size-5" />
-                </div>
-                <span className="text-2xl font-bold text-primary">{b.stat}</span>
+              <div className="flex size-11 items-center justify-center rounded-xl bg-[#152f37] text-[#ffb15c] transition-transform duration-300 group-hover:-translate-y-0.5">
+                <b.icon className="size-5" />
               </div>
               <h3 className="mt-4 text-lg font-semibold">{b.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.desc}</p>
-            </div>
+              <p className="mt-2 leading-7 text-muted-foreground">{b.text}</p>
+            </Reveal>
           ))}
         </div>
       </div>
