@@ -84,12 +84,16 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Resend error:", error)
-      return NextResponse.json({ error: "No se pudo enviar" }, { status: 502 })
+      return NextResponse.json(
+        { error: error.message ?? "No se pudo enviar" },
+        { status: 502 },
+      )
     }
 
     return NextResponse.json({ ok: true })
   } catch (err) {
     console.error("Lead send failed:", err)
-    return NextResponse.json({ error: "No se pudo enviar" }, { status: 502 })
+    const message = err instanceof Error ? err.message : "No se pudo enviar"
+    return NextResponse.json({ error: message }, { status: 502 })
   }
 }
