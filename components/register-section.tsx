@@ -1,8 +1,8 @@
 "use client"
 
 import type React from "react"
-import { useEffect, useState } from "react"
-import { QRCodeSVG } from "qrcode.react"
+import { useState } from "react"
+import Image from "next/image"
 import { ArrowUpRight, CheckCircle2, Smartphone, ScanLine, ShieldCheck } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -10,17 +10,35 @@ import { Textarea } from "@/components/ui/textarea"
 
 export function RegisterSection() {
   const [submitted, setSubmitted] = useState(false)
-  const [qrValue, setQrValue] = useState("https://megalogic-phoenix.com/registro")
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setQrValue(`${window.location.origin}${window.location.pathname}#registro`)
-    }
-  }, [])
-
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSubmitted(true)
+    setError(null)
+    setSending(true)
+
+    const formData = new FormData(e.currentTarget)
+    const payload = Object.fromEntries(formData.entries())
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        throw new Error(data.error ?? "No se pudo enviar tu registro")
+      }
+
+      setSubmitted(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "No se pudo enviar tu registro")
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -52,13 +70,12 @@ export function RegisterSection() {
               <Smartphone className="size-4" /> Regístrate desde tu celular
             </p>
             <div className="mt-6 rounded-3xl bg-white p-5 shadow-[0_20px_60px_-20px_rgba(242,90,29,0.7)]">
-              <QRCodeSVG
-                value={qrValue}
-                size={180}
-                level="M"
-                bgColor="#ffffff"
-                fgColor="#0b0a10"
-                marginSize={0}
+              <Image
+                src="/qr-registro.png"
+                alt="Código QR para registrarse en Phoenix"
+                width={180}
+                height={180}
+                className="size-[180px]"
               />
             </div>
             <p className="mt-6 max-w-xs text-sm leading-6 text-white/60">
@@ -111,11 +128,15 @@ export function RegisterSection() {
                 </div>
                 <button
                   type="submit"
-                  className="btn-fire mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold text-white"
+                  disabled={sending}
+                  className="btn-fire mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Enviar mi registro
+                  {sending ? "Enviando…" : "Enviar mi registro"}
                   <ArrowUpRight className="size-5" />
                 </button>
+                {error && (
+                  <p className="text-xs leading-5 text-red-400">{error}</p>
+                )}
                 <p className="text-xs leading-5 text-white/40">
                   Al enviar aceptas que MegaLogic Phoenix te contacte sobre la plataforma.
                 </p>
