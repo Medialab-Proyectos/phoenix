@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowUpRight, Mail } from "lucide-react"
+import { ArrowUpRight, Mail, Phone } from "lucide-react"
 import { demoCta, siteConfig } from "@/lib/site-config"
 
 export function SiteFooter({ showCta = true }: { showCta?: boolean }) {
@@ -20,7 +20,7 @@ export function SiteFooter({ showCta = true }: { showCta?: boolean }) {
               className="animate-float-slow pointer-events-none absolute top-1/2 -left-24 w-[300px] max-w-none -translate-y-1/2 opacity-25 drop-shadow-[0_20px_60px_rgba(255,111,1,0.45)] lg:left-6 lg:w-[400px] lg:opacity-100"
             />
             <div className="relative ml-auto max-w-lg text-center md:text-right">
-              <p className="text-3xl leading-tight font-extrabold text-balance md:text-4xl">
+              <p className="text-3xl leading-tight font-bold text-balance md:text-4xl">
                 Tu operación de campo, <span className="text-gradient-fire">bajo control</span> desde hoy.
               </p>
               <p className="mt-3 text-white/65">Una demo de {siteConfig.demoLength} con tus cuadrillas y tus órdenes.</p>
@@ -52,6 +52,9 @@ export function SiteFooter({ showCta = true }: { showCta?: boolean }) {
           )}
           <a href={`mailto:${siteConfig.contactEmail}`} className="inline-flex items-center gap-2 transition-colors hover:text-white">
             <Mail className="size-4" /> {siteConfig.contactEmail}
+          </a>
+          <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 transition-colors hover:text-white">
+            <Phone className="size-4" /> {siteConfig.phone}
           </a>
           <a href="/politica-de-datos" className="transition-colors hover:text-white">
             Política de datos

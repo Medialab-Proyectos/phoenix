@@ -164,7 +164,7 @@ function AfterPanel() {
               <span className="size-1.5 rounded-full bg-emerald" /> Cerrada
             </span>
           </div>
-          <p className="mt-1 text-lg font-extrabold">Orden 4521</p>
+          <p className="mt-1 text-lg font-bold">Orden 4521</p>
           <p className="text-xs text-muted-foreground">Instalación de fibra · Daniel R. · Cuadrilla 04</p>
           <div className="relative mt-3 aspect-[16/9] overflow-hidden rounded-xl">
             <Image src="/media/evidencia-fibra.png" alt="Evidencia fotográfica de instalación de fibra" fill sizes="320px" className="object-cover" />

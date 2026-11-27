@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/hero-section"
 import { MetricsSection } from "@/components/metrics-section"
 import { ProblemSection } from "@/components/problem-section"
 import { SolutionSection } from "@/components/solution-section"
+import { AppShowcase } from "@/components/app-showcase"
 import { ResultsSection } from "@/components/results-section"
 import { DemoSection } from "@/components/demo-section"
 import { FaqSection } from "@/components/faq-section"
@@ -19,6 +20,7 @@ export default function Page() {
         <MetricsSection />
         <ProblemSection />
         <SolutionSection />
+        <AppShowcase />
         <ResultsSection />
         <DemoSection />
         <FaqSection />

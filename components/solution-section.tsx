@@ -26,7 +26,7 @@ export function SolutionSection() {
         {/* Antes / Con Phoenix */}
         <Reveal className="max-w-2xl">
           <p className="eyebrow">La solución</p>
-          <h2 id="solucion-titulo" className="mt-3 text-balance text-3xl font-extrabold md:text-5xl">
+          <h2 id="solucion-titulo" className="mt-3 text-balance text-3xl font-bold md:text-5xl">
             Con Phoenix, todo en un solo sistema
           </h2>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
@@ -42,7 +42,7 @@ export function SolutionSection() {
         <div className="mt-24 rounded-[32px] bg-paper p-6 sm:p-10 lg:p-12">
           <Reveal className="max-w-2xl">
             <p className="eyebrow">Así se cierra una orden</p>
-            <h3 className="mt-3 text-balance text-2xl font-extrabold md:text-4xl">Del campo a la oficina, en tiempo real</h3>
+            <h3 className="mt-3 text-balance text-2xl font-bold md:text-4xl">Del campo a la oficina, en tiempo real</h3>
             <p className="mt-3 leading-7 text-muted-foreground">
               El técnico registra el avance desde su celular y la oficina lo ve en la misma orden.
             </p>
@@ -54,7 +54,7 @@ export function SolutionSection() {
 
         {/* Dos aplicaciones */}
         <Reveal className="mt-24 text-center">
-          <h3 className="text-balance text-2xl font-extrabold md:text-4xl">Dos aplicaciones, una misma orden</h3>
+          <h3 className="text-balance text-2xl font-bold md:text-4xl">Dos aplicaciones, una misma orden</h3>
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {apps.map((a, i) => (
@@ -66,7 +66,7 @@ export function SolutionSection() {
               <span className="flex size-12 items-center justify-center rounded-2xl bg-fire-soft text-fire transition-transform duration-300 group-hover:-rotate-6">
                 <a.icon className="size-6" />
               </span>
-              <h4 className="mt-5 text-xl font-extrabold">{a.title}</h4>
+              <h4 className="mt-5 text-xl font-bold">{a.title}</h4>
               <p className="text-sm font-bold text-fire">{a.who}</p>
               <p className="mt-3 leading-7 text-muted-foreground">{a.text}</p>
             </Reveal>

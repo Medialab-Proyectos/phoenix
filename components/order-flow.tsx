@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { Camera, Check, CheckCircle2, ClipboardList, Navigation, RefreshCw } from "lucide-react"
+import { BackofficeFrame } from "@/components/backoffice-frame"
+import { PinMap } from "@/components/pin-map"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { cn } from "@/lib/utils"
 
@@ -12,10 +14,11 @@ import { cn } from "@/lib/utils"
  */
 
 const steps = [
-  { icon: ClipboardList, title: "Orden asignada", text: "La oficina asigna la orden y llega al celular del técnico.", status: "Asignada", color: "#ffb800" },
-  { icon: Navigation, title: "En camino", text: "Ves en el mapa dónde está la cuadrilla y cuándo llega.", status: "En camino", color: "#38bdf8" },
-  { icon: Camera, title: "Evidencia y firma", text: "Fotos con GPS, serie por QR y firma del cliente, incluso sin señal.", status: "En campo", color: "#ff6f01" },
-  { icon: CheckCircle2, title: "Cerrada y sincronizada", text: "La orden se cierra y el informe sale solo al cliente.", status: "Cerrada", color: "#3e9479" },
+  // Estados y colores de la leyenda real del backoffice Phoenix
+  { icon: ClipboardList, title: "Orden asignada", text: "La oficina asigna la orden y llega al celular del técnico.", status: "Pendiente", color: "#22a06b" },
+  { icon: Navigation, title: "En camino", text: "Ves en el mapa dónde está la cuadrilla y cuándo llega.", status: "En camino", color: "#7c3aed" },
+  { icon: Camera, title: "Evidencia y firma", text: "Fotos con GPS, serie por QR y firma del cliente, incluso sin señal.", status: "Iniciada", color: "#65a30d" },
+  { icon: CheckCircle2, title: "Cerrada y sincronizada", text: "La orden se cierra y el informe sale solo al cliente.", status: "Finalizada", color: "#2f80ed" },
 ]
 
 const STEP_MS = 3400
@@ -97,77 +100,97 @@ export function OrderFlow() {
       {/* Escritorio + celular */}
       <div className="relative order-1 pb-10 lg:order-2 lg:pb-0">
         <div className="relative ml-auto w-full max-w-[600px]">
-          {/* Laptop */}
-          <div className="rounded-t-2xl border-[7px] border-b-0 border-[#1b1c1e] bg-[#1b1c1e] shadow-2xl">
-            <div className="overflow-hidden rounded-t-lg bg-white">
-              <div className="flex items-center justify-between bg-[#1565c0] px-3 py-2 text-white">
-                <span className="flex items-center gap-2 text-[11px] font-bold">
-                  <span className="flex size-5 items-center justify-center rounded bg-white text-[10px] font-extrabold text-[#1565c0]">P</span>
-                  Phoenix
-                </span>
-                <span className="hidden gap-4 text-[10px] text-white/80 sm:flex">
-                  <span>Órdenes</span>
-                  <span>Cuadrillas</span>
-                  <span>Reportes</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-[1fr_1.05fr]">
-                {/* Mapa */}
-                <div className="relative aspect-[4/5] bg-[#eef1f4]">
-                  <svg viewBox="0 0 200 250" className="absolute inset-0 size-full" aria-hidden="true">
-                    <g stroke="#fff" strokeWidth="9" fill="none" strokeLinecap="round">
-                      <path d="M0 60 L200 120" />
-                      <path d="M60 0 L120 250" />
-                      <path d="M0 190 H200" />
-                      <path d="M160 0 V250" />
-                    </g>
-                    <path d="M30 230 C 70 190, 80 130, 112 108" stroke="#1565c0" strokeOpacity="0.5" strokeWidth="2.5" fill="none" className="data-flow" />
-                    <g transform="translate(112 108)">
-                      <circle r="12" fill={s.color} fillOpacity="0.2" className="ping-ring" style={{ transformBox: "fill-box", transformOrigin: "center" }} />
-                      <circle r="6" fill={s.color} stroke="#fff" strokeWidth="2" style={{ transition: "fill .5s" }} />
-                    </g>
-                  </svg>
-                  <span className="absolute bottom-2 left-2 rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-semibold text-black/60">Sector norte</span>
-                </div>
-                {/* Panel de la orden */}
-                <div className="border-l border-black/5 p-3">
-                  <p className="text-[8px] font-bold tracking-wider text-black/40 uppercase">Orden de trabajo</p>
-                  <p className="text-[13px] font-extrabold text-black/85">Orden 4521</p>
+          {/* Laptop con el backoffice real */}
+          <div className="rounded-t-[22px] bg-[#1b1c1e] px-2.5 pt-2.5 shadow-2xl ring-1 ring-black/10">
+            <BackofficeFrame title="Órdenes de trabajo" activeIcon={1} compact className="rounded-t-[12px]">
+              {/* Cabecera de la orden */}
+              <div className="border-b border-black/5 px-3 pt-2 pb-1.5">
+                <p className="text-[8px] font-bold tracking-wider text-black/45 uppercase">Orden de trabajo</p>
+                <div className="mt-1 grid grid-cols-[auto_1fr_1fr_auto] items-end gap-x-3 text-[8px] text-black/45">
+                  <span className="font-semibold uppercase">Nº orden</span>
+                  <span className="font-semibold uppercase">Trabajo</span>
+                  <span className="hidden font-semibold uppercase sm:block">Cuadrilla</span>
+                  <span className="font-semibold uppercase">Estado</span>
+                  <span className="text-[12px] font-bold text-black/85">0000004521</span>
+                  <span className="truncate text-[9px] text-black/70">Instalación fibra</span>
+                  <span className="hidden truncate text-[9px] text-black/70 sm:block">Norte 04</span>
                   <span
                     key={s.status}
-                    className="pop-in mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold"
-                    style={{ background: `${s.color}22`, color: s.color === "#ffb800" ? "#a26b00" : s.color }}
+                    className="pop-in inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[9px] font-bold text-white"
+                    style={{ background: s.color }}
                   >
-                    <span className="size-1.5 rounded-full" style={{ background: s.color }} />
                     {s.status}
                   </span>
-                  <p className="mt-2 text-[10px] text-black/60">Instalación de fibra</p>
-                  <p className="text-[10px] text-black/60">Daniel R. · Cuadrilla 04</p>
-                  <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-md bg-[#eef1f4]">
+                </div>
+              </div>
+              {/* Pestañas */}
+              <div className="flex gap-3 border-b border-black/5 bg-[#f6f7f8] px-3 pt-1.5 text-[8.5px] text-black/45">
+                <span className="-mb-px border-b-2 border-[#ff6f01] pb-1 font-bold text-black/80">General</span>
+                <span className="pb-1">Datos técnicos</span>
+                <span className="pb-1">Visitas (1)</span>
+                <span className="hidden pb-1 sm:inline">Estados</span>
+              </div>
+              <div className="grid grid-cols-[1fr_1.15fr]">
+                {/* Datos y evidencia */}
+                <div className="p-2.5">
+                  <p className="text-[8px] font-bold text-black/45 uppercase">Cliente</p>
+                  <p className="text-[10px] font-semibold text-black/80">Daniel Fernández</p>
+                  <p className="text-[9px] text-black/50">Residencial · Av. Amazonas</p>
+                  <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded bg-[#eef1f4]">
                     {step >= 2 ? (
                       <Image key="ev" src="/media/evidencia-fibra.png" alt="" fill sizes="240px" className="pop-in object-cover" />
                     ) : (
                       <span className="absolute inset-0 flex items-center justify-center text-[9px] text-black/35">Sin evidencia aún</span>
                     )}
                   </div>
-                  <p className="mt-1 text-[9px] text-black/45">{step >= 2 ? "Hoy, 10:42 · GPS verificado" : "Esperando evidencia"}</p>
+                  <p className="mt-1 text-[8.5px] text-black/45">{step >= 2 ? "Hoy, 10:42 · GPS verificado" : "Esperando evidencia"}</p>
                   <div
                     className={cn(
-                      "mt-2 flex items-center gap-1 rounded-md px-1.5 py-1 text-[9px] font-semibold transition-colors duration-500",
-                      step === 3 ? "bg-emerald/12 text-emerald" : "bg-black/5 text-black/45",
+                      "mt-1.5 flex items-center gap-1 rounded px-1.5 py-1 text-[8.5px] font-semibold transition-colors duration-500",
+                      step === 3 ? "bg-[#2f80ed]/10 text-[#2f80ed]" : "bg-black/5 text-black/45",
                     )}
                   >
                     {step === 3 ? <CheckCircle2 className="size-3" /> : <RefreshCw className="size-3" />}
-                    {step === 3 ? "Evidencia sincronizada hace 1 min" : "Actualizando en tiempo real"}
+                    {step === 3 ? "Informe enviado al cliente" : "Actualizando en tiempo real"}
                   </div>
                 </div>
+                {/* Mapa real */}
+                <div className="relative min-h-[190px] border-l border-black/5">
+                  <PinMap color={s.color} crewMoving={step === 1} animate={!reduce} />
+                </div>
               </div>
-            </div>
+            </BackofficeFrame>
           </div>
           <div className="mx-auto h-3 w-[112%] -translate-x-[5.4%] rounded-b-xl bg-gradient-to-b from-[#d4d7db] to-[#9ea3a8]" />
 
+          {/* Conexión celular → escritorio: el dato viaja en tiempo real */}
+          <svg
+            className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M77 86 C 69 97, 56 97, 47 84"
+              fill="none"
+              stroke="#3e9479"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              className="data-flow"
+            />
+          </svg>
+          <span className="pointer-events-none absolute top-[84%] left-[47%] z-10 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+            <span className="ping-ring absolute inset-0 rounded-full bg-emerald/50" />
+            <span className="relative block size-2.5 rounded-full border-2 border-white bg-emerald shadow" />
+          </span>
+          <span key={`sync-${step}`} className="pop-in pointer-events-none absolute top-[89%] left-[62%] z-10 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-ink px-2 py-1 text-[9px] font-bold whitespace-nowrap text-white shadow-lg sm:flex" aria-hidden="true">
+            <span className="live-dot size-1.5 rounded-full bg-emerald" />
+            Sincronizado
+          </span>
+
           {/* Celular */}
-          <div className="absolute -bottom-10 -left-2 w-[30%] max-w-[170px] sm:-left-10">
+          <div className="absolute -right-2 -bottom-12 z-20 w-[26%] max-w-[150px] rotate-[4deg] sm:-right-8">
             <div className="relative rounded-[22px] border-[5px] border-[#0d0d0f] bg-[#0d0d0f] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
               <Image src="/media/app-orden.png" alt="Orden de trabajo en la app móvil Phoenix" width={900} height={1600} sizes="170px" className="h-auto w-full rounded-[17px]" />
               <div key={step} className="pop-in absolute inset-x-1.5 bottom-6 flex items-center gap-1.5 rounded-xl bg-ink/90 px-2 py-1.5 text-[9px] font-bold text-white shadow-lg sm:text-[10px]">
@@ -177,10 +200,6 @@ export function OrderFlow() {
             </div>
           </div>
 
-          {/* Flujo de datos campo → oficina */}
-          <svg className="pointer-events-none absolute -bottom-6 left-[16%] h-24 w-[40%] overflow-visible" viewBox="0 0 200 100" aria-hidden="true">
-            <path d="M0 90 C 60 90, 120 60, 200 10" stroke="#ff6f01" strokeWidth="2.5" fill="none" strokeLinecap="round" className="data-flow" />
-          </svg>
         </div>
       </div>
 

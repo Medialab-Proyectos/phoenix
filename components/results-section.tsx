@@ -26,7 +26,7 @@ export function ResultsSection() {
       <div className="section-shell">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Resultados</p>
-          <h2 id="resultados-titulo" className="mt-3 text-balance text-3xl font-extrabold md:text-5xl">
+          <h2 id="resultados-titulo" className="mt-3 text-balance text-3xl font-bold md:text-5xl">
             {hasTestimonials ? "Lo que dicen otros operadores" : "Lo que cambia en tu operación"}
           </h2>
         </Reveal>
@@ -53,18 +53,13 @@ export function ResultsSection() {
         ) : (
           <>
             {/* Plan B: beneficios clave */}
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
+            <div className="mt-12 grid gap-3 md:grid-cols-3">
               {highlights.map((h, i) => (
-                <Reveal
-                  key={h}
-                  delay={i * 100}
-                  className="relative overflow-hidden rounded-3xl bg-ink p-7 text-white"
-                >
-                  <div className="ember-glow absolute -right-16 -bottom-16 size-48 opacity-60" />
-                  <span className="relative flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-fire-yellow to-fire text-white shadow-[0_8px_24px_-6px_rgba(255,111,1,0.8)]">
+                <Reveal key={h} delay={i * 100} className="flex items-center gap-4 rounded-2xl bg-ink px-5 py-5 text-white">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fire-yellow to-fire text-white">
                     <Check className="size-5" strokeWidth={3} />
                   </span>
-                  <p className="relative mt-6 text-xl leading-snug font-extrabold">{h}</p>
+                  <p className="text-lg leading-snug font-bold">{h}</p>
                 </Reveal>
               ))}
             </div>

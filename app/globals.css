@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-aileron);
-  --font-sans: var(--font-aileron), var(--font-geist-sans), system-ui, sans-serif;
+  --font-heading: var(--font-roboto);
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
 
   /* Tokens del UI Kit Phoenix (Figma) */
@@ -134,15 +134,15 @@
     @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-fire;
   }
 
-  /* Gradiente "Linear OY" del UI Kit sobre texto */
+  /* Gradiente "Linear OY" del UI Kit sobre texto: fijo y suave */
   .text-gradient-fire {
-    background: linear-gradient(95deg, #ffb800 0%, #ff8a00 35%, #ff6f01 60%, #ff2b01 100%);
-    background-size: 200% auto;
+    background-image: linear-gradient(90deg, #ff6f01 0%, #ff8c00 55%, #ffb000 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    animation: gradient-pan 6s linear infinite;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .glass-dark {
@@ -255,6 +255,44 @@
   to {
     background-position: 200% center;
   }
+}
+
+/* Marcadores de los mapas reales (MapLibre) */
+.monitor-order {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--status, #2f80ed);
+  box-shadow: 0 0 0 3px #fff, 0 3px 8px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.5s ease;
+}
+.monitor-order::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  background: #fff;
+}
+.monitor-order[data-status="vencida"]::before,
+.monitor-order[data-flash="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid var(--status);
+  animation: ping-ring 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.monitor-order[data-flash="true"] {
+  box-shadow: 0 0 0 3px #fff, 0 0 26px 8px rgba(124, 77, 219, 0.55);
+}
+.monitor-crew {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--crew, #ff6f01);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--crew, #ff6f01) 25%, transparent), 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
 @keyframes float {

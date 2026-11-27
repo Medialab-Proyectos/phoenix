@@ -5,27 +5,27 @@ import { Reveal } from "@/components/reveal"
 const faqs = [
   {
     q: "¿Qué incluye Phoenix?",
-    a: "Una app móvil para tus técnicos (Android e iOS) y una aplicación de escritorio para tu oficina. Incluye órdenes de trabajo, mapa de cuadrillas en tiempo real, evidencia con fotos y GPS, firma del cliente, lectura de QR y series, inventarios, informes automáticos, encuestas de satisfacción y KPIs. Los módulos disponibles dependen de la edición que contrates.",
+    a: "Una app móvil para tus técnicos (Android 9.0 o superior e iOS) y una aplicación de escritorio para tu oficina. Incluye órdenes de trabajo, asignación inteligente con rutas optimizadas, mapa de cuadrillas en tiempo real, evidencia con fotos y GPS, firma del cliente, lectura de QR y series, inventarios, control de jornadas, documentación técnica en sitio, asistente con IA, informes automáticos, encuestas de satisfacción y KPIs. Los módulos disponibles dependen de la edición que contrates.",
   },
   {
     q: "¿Funciona donde no hay señal?",
     a: "Sí. La app guarda todo en el celular aunque no haya conexión y lo sincroniza sola en cuanto vuelve la señal. El técnico no pierde fotos, firmas ni datos.",
   },
   {
-    q: "¿Cuánto tarda la implementación?",
-    a: "Depende del tamaño de tu operación y de las integraciones que necesites. En la demo revisamos tu caso y te damos un plan con fechas concretas.",
+    q: "¿Cómo es la implementación?",
+    a: "Nuestro equipo se encarga de la implementación, configuración y puesta en marcha, capacita a tus usuarios clave y hace las personalizaciones que tu operación necesite. El tiempo depende del tamaño de tu operación y de las integraciones; en la demo te damos un plan con fechas concretas.",
   },
   {
     q: "¿Se conecta con los sistemas que ya uso?",
-    a: "Sí. Phoenix tiene servicios web (API) con autenticación por token para conectarse con tu CRM, ERP u otros sistemas de la operación.",
+    a: "Sí. Phoenix se integra con tus plataformas comerciales, sistemas de reclamos e inventarios mediante una capa de servicios (API) con autenticación por token, para que las órdenes lleguen solas y los resultados vuelvan a tus sistemas.",
   },
   {
     q: "¿Cómo se cobra?",
     a: "El precio depende de la cantidad de técnicos y de los módulos que uses. Después de la demo te enviamos una propuesta a la medida de tu operación.",
   },
   {
-    q: "¿Mis datos están seguros?",
-    a: "Las comunicaciones van cifradas con SSL/TLS, el acceso es por roles y perfiles, las contraseñas se guardan encriptadas y el sistema registra un rastro de auditoría de las operaciones críticas.",
+    q: "¿Dónde se guardan mis datos y qué tan seguros están?",
+    a: "Phoenix corre en Microsoft Azure, en servidores compartidos o exclusivos, con base de datos SQL Server y copias de seguridad periódicas. Las comunicaciones van cifradas con SSL/TLS, el acceso es por roles y perfiles, y el sistema registra un rastro de auditoría de las operaciones críticas.",
   },
 ]
 
@@ -35,7 +35,7 @@ export function FaqSection() {
       <div className="section-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
           <p className="eyebrow">Preguntas frecuentes</p>
-          <h2 id="preguntas-titulo" className="mt-3 text-balance text-3xl font-extrabold md:text-5xl">
+          <h2 id="preguntas-titulo" className="mt-3 text-balance text-3xl font-bold md:text-5xl">
             Resolvemos tus dudas
           </h2>
           <p className="mt-4 leading-7 text-muted-foreground">¿Otra duda? Te la resolvemos en la demo.</p>

@@ -15,7 +15,7 @@ export default function PoliticaDatosPage() {
       <SiteHeader />
       <div className="bg-ink pt-32 pb-14 text-white">
         <div className="section-shell max-w-3xl">
-          <h1 className="text-4xl font-extrabold md:text-5xl">Política de datos</h1>
+          <h1 className="text-4xl font-bold md:text-5xl">Política de datos</h1>
         </div>
       </div>
       <main className="section-shell max-w-3xl py-14">

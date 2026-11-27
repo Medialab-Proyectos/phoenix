@@ -91,7 +91,7 @@ export function DemoSection() {
         {/* El porqué */}
         <div>
           <p className="eyebrow text-fire-yellow">Agenda tu demo</p>
-          <h2 id="demo-titulo" className="mt-3 text-balance text-3xl font-extrabold md:text-5xl">
+          <h2 id="demo-titulo" className="mt-3 text-balance text-3xl font-bold md:text-5xl">
             Agenda tu demo de <span className="text-gradient-fire">{siteConfig.demoLength}</span>
           </h2>
           <p className="mt-4 text-lg leading-8 text-white/65">
@@ -104,7 +104,7 @@ export function DemoSection() {
                 <Gift className="size-6" />
               </span>
               <div>
-                <p className="font-extrabold">Incluye regalos al instante</p>
+                <p className="font-bold">Incluye regalos al instante</p>
                 <ul className="mt-2 grid gap-2 text-sm leading-6 text-white/70">
                   <li className="flex gap-2">
                     <Calculator className="mt-0.5 size-4 shrink-0 text-fire-yellow" />

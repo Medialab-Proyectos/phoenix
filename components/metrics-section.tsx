@@ -1,29 +1,35 @@
-import { Lock, MonitorSmartphone, Puzzle, WifiOff } from "lucide-react"
+import { Award, Earth, Puzzle, WifiOff } from "lucide-react"
 import { CountUp } from "@/components/count-up"
 import { DemoCta } from "@/components/demo-cta"
 import { Reveal } from "@/components/reveal"
+import { siteConfig } from "@/lib/site-config"
 
+// Datos de la presentación comercial de Phoenix
 const metrics = [
+  { icon: Award, value: <CountUp to={siteConfig.yearsInMarket} prefix="+" />, label: "Años gestionando cuadrillas técnicas" },
+  { icon: Puzzle, value: <CountUp to={20} suffix="+" />, label: "Módulos en una sola plataforma" },
   { icon: WifiOff, value: <CountUp to={24} suffix="/7" />, label: "Funciona online y offline" },
-  { icon: Puzzle, value: <CountUp to={18} suffix="+" />, label: "Módulos en una sola plataforma" },
-  { icon: MonitorSmartphone, value: "Móvil + PC", label: "Android, iOS y computador" },
-  { icon: Lock, value: "Seguro", label: "Cifrado SSL/TLS y auditoría" },
+  { icon: Earth, value: "LATAM", label: "Operadores de México a Argentina" },
 ]
 
 const capabilities = [
   "Órdenes de trabajo",
+  "Asistente con IA",
   "Lectura de QR y series",
   "Firma digital",
   "Fotos con GPS",
   "Mapa en tiempo real",
+  "Control de jornadas",
   "Inventarios y bodegas",
-  "Asignación automática",
+  "Asignación inteligente",
   "Rutas optimizadas",
-  "KPIs y rankings",
+  "Documentación técnica en sitio",
+  "Relevamiento de infraestructura",
+  "Tickets con procesos configurables",
+  "Gestión de proveedores",
   "Informes automáticos",
   "Encuestas de satisfacción",
-  "Viáticos y materiales",
-  "Patrullaje",
+  "Mensajes push",
   "Integración por API",
 ]
 
@@ -33,7 +39,7 @@ export function MetricsSection() {
       <div className="section-shell">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">Por qué confiar</p>
-          <h2 id="metricas-titulo" className="mt-3 text-balance text-3xl font-extrabold md:text-5xl">
+          <h2 id="metricas-titulo" className="mt-3 text-balance text-3xl font-bold md:text-5xl">
             Lo que Phoenix te garantiza
           </h2>
         </Reveal>
@@ -47,7 +53,7 @@ export function MetricsSection() {
             >
               <div className="absolute -top-10 -right-10 size-32 rounded-full bg-fire/0 blur-2xl transition-colors duration-500 group-hover:bg-fire/15" />
               <m.icon className="size-5 text-steel transition-colors group-hover:text-fire" />
-              <p className="mt-5 text-4xl font-extrabold tracking-tight text-fire md:text-[2.75rem]">{m.value}</p>
+              <p className="mt-5 text-4xl font-bold tracking-tight text-fire md:text-[2.75rem]">{m.value}</p>
               <p className="mt-1.5 text-sm font-medium text-muted-foreground">{m.label}</p>
             </Reveal>
           ))}

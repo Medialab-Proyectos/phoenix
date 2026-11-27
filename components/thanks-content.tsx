@@ -47,7 +47,7 @@ export function ThanksContent() {
           <span className="pop-in flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-light to-emerald shadow-[0_0_40px_-6px_rgba(62,148,121,0.9)]">
             <Check className="size-7" strokeWidth={3} />
           </span>
-          <h1 className="mt-6 text-balance text-4xl font-extrabold md:text-6xl">
+          <h1 className="mt-6 text-balance text-4xl font-bold md:text-6xl">
             ¡Gracias{firstName ? `, ${firstName}` : ""}! Recibimos tu solicitud.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">
@@ -78,12 +78,12 @@ export function ThanksContent() {
 
       <section className="section-shell relative -mt-28 grid gap-6 pb-20 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="rounded-[28px] border border-border bg-white p-6 sm:p-8 lg:self-start">
-          <h2 className="text-lg font-extrabold">Qué sigue</h2>
+          <h2 className="text-lg font-bold">Qué sigue</h2>
           <ol className="mt-5 grid gap-5">
             {steps.map((s, i) => (
               <li key={s} className="flex items-start gap-4">
                 <span
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
                     i === 0 ? "bg-fire text-white" : "bg-paper text-steel"
                   }`}
                 >

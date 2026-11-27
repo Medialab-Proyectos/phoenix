@@ -30,7 +30,7 @@ export function LossCalculator({ initialTechs = 25 }: { initialTechs?: number })
         </span>
         <div>
           <p className="text-xs font-bold tracking-wider text-fire uppercase">Tu regalo</p>
-          <h2 className="text-lg font-extrabold">Calculadora de pérdidas en campo</h2>
+          <h2 className="text-lg font-bold">Calculadora de pérdidas en campo</h2>
         </div>
       </div>
       <p className="mt-3 text-sm text-muted-foreground">¿Cuánto te cuestan al mes las visitas que se repiten?</p>
@@ -45,7 +45,7 @@ export function LossCalculator({ initialTechs = 25 }: { initialTechs?: number })
       <div className="relative mt-7 overflow-hidden rounded-2xl bg-ink p-6 text-white" aria-live="polite">
         <div className="ember-glow absolute -top-16 -right-16 size-48 opacity-70" />
         <p className="relative text-sm text-white/65">Estás perdiendo cerca de</p>
-        <p className="relative mt-1 text-4xl font-extrabold tabular-nums sm:text-5xl">
+        <p className="relative mt-1 text-4xl font-bold tabular-nums sm:text-5xl">
           <span className="text-gradient-fire">{fmtMoney(monthly)}</span> <span className="text-xl text-white/70">al mes</span>
         </p>
         <p className="relative mt-2 text-sm text-white/55">
@@ -85,7 +85,7 @@ function Slider({
         <label htmlFor={id} className="text-sm font-semibold">
           {label}
         </label>
-        <span className="rounded-lg bg-fire-soft px-2.5 py-1 text-sm font-extrabold text-fire tabular-nums">
+        <span className="rounded-lg bg-fire-soft px-2.5 py-1 text-sm font-bold text-fire tabular-nums">
           {prefix}
           {value}
           {suffix}

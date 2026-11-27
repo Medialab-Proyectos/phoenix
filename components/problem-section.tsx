@@ -16,7 +16,7 @@ export function ProblemSection() {
         <div>
           <Reveal>
             <p className="eyebrow">El reto en campo</p>
-            <h2 id="problema-titulo" className="mt-3 text-balance text-3xl font-extrabold md:text-5xl">
+            <h2 id="problema-titulo" className="mt-3 text-balance text-3xl font-bold md:text-5xl">
               ¿Te suena familiar?
             </h2>
           </Reveal>
