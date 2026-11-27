@@ -1,100 +1,89 @@
 import Image from "next/image"
-import { ArrowUpRight, Activity, MapPin, ShieldCheck, Sparkles, QrCode } from "lucide-react"
+import { Clock3, ShieldCheck, WifiOff } from "lucide-react"
+import { DemoCta } from "@/components/demo-cta"
+import { LiveMonitor } from "@/components/live-monitor"
+import { Spotlight } from "@/components/spotlight"
+import { VideoButton } from "@/components/video-button"
+import { siteConfig } from "@/lib/site-config"
 
 export function HeroSection() {
   return (
-    <section id="inicio" className="relative isolate overflow-hidden bg-[#0b0a10] text-white">
-      {/* Ambient fire light */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="ember-glow animate-aurora absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2" />
-        <div className="ember-glow animate-aurora absolute right-[-10%] top-1/3 h-[420px] w-[420px] [animation-delay:-6s]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,rgba(255,122,47,0.22),transparent_55%)]" />
-        <div
-          className="absolute inset-0 opacity-[0.4]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-            backgroundSize: "46px 46px",
-            maskImage: "radial-gradient(circle at 50% 30%, black, transparent 75%)",
-            WebkitMaskImage: "radial-gradient(circle at 50% 30%, black, transparent 75%)",
-          }}
-        />
+    <section id="inicio" className="relative isolate overflow-hidden bg-ink text-white">
+      {/* Luz ambiente */}
+      <div className="pointer-events-none absolute inset-0 -z-20">
+        <div className="ember-glow animate-aurora absolute -top-40 left-[20%] h-[560px] w-[560px]" />
+        <div className="ember-glow animate-aurora absolute top-1/3 right-[-12%] h-[460px] w-[460px] opacity-70 [animation-delay:-6s]" />
+        <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(circle_at_50%_30%,black,transparent_75%)]" />
       </div>
+      <Spotlight />
 
-      {/* Phoenix watermark */}
       <Image
-        src="/phoenix-art.png"
+        src="/media/phoenix-mark.png"
         alt=""
         aria-hidden="true"
-        width={1024}
-        height={1024}
-        className="animate-float-slow pointer-events-none absolute -right-24 top-24 hidden w-[640px] max-w-none opacity-20 mix-blend-screen lg:block"
-        priority
+        width={1400}
+        height={1025}
+        className="animate-float-slow pointer-events-none absolute top-24 -left-52 -z-10 hidden w-[680px] max-w-none opacity-[0.06] lg:block"
+        sizes="680px"
+        loading="eager"
       />
 
-      <div className="section-shell relative grid min-h-[calc(100svh-0px)] items-center gap-12 pb-20 pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:pt-36">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/80 backdrop-blur">
-            <Sparkles className="size-3.5 text-[#ffb15c]" />
-            Gestión inteligente de cuadrillas · Propuesta para América Móvil
+      <div className="section-shell relative grid min-h-svh items-center gap-12 pt-28 pb-16 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pt-32">
+        <div className="max-w-xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white/80 backdrop-blur">
+            <span className="live-dot size-2 rounded-full bg-emerald" />
+            Software de gestión de cuadrillas para ISP y operadores
           </span>
 
-          <h1 className="mt-6 text-balance text-5xl font-black leading-[0.98] tracking-tight md:text-7xl">
+          <h1 className="mt-6 text-balance text-[2.75rem] leading-[1.02] font-extrabold sm:text-6xl lg:text-[4.25rem]">
             Haz <span className="text-gradient-fire">renacer</span> tu operación de campo.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70 md:text-xl">
-            Phoenix convierte el caos de llamadas, fotos y planillas en una sola plataforma viva: cuadrillas,
-            órdenes, materiales y evidencia <span className="font-semibold text-white">en tiempo real</span>,
-            online y offline.
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
+            App móvil para tus técnicos y aplicación de escritorio para tu oficina: órdenes, evidencia y cuadrillas{" "}
+            <span className="font-semibold text-white">en tiempo real, con o sin señal.</span>
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#registro"
-              className="btn-fire inline-flex h-[52px] items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold text-white"
-            >
-              Quiero registrarme
-              <ArrowUpRight className="size-5" />
-            </a>
-            <a
-              href="#plataforma"
-              className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-4 text-base font-semibold text-white backdrop-blur transition-all hover:border-white/40 hover:bg-white/10"
-            >
-              <QrCode className="size-5 text-[#ffb15c]" />
-              Ver cómo funciona
-            </a>
+            <DemoCta />
+            <VideoButton />
           </div>
+          <p className="mt-4 text-sm text-white/50">
+            Toma 30 segundos. Te respondemos en {siteConfig.responseTime}.
+          </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-white/60">
-            <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="size-4 text-[#ffb15c]" /> SSL/TLS y auditoría
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="size-4 text-[#ffb15c]" /> Geolocalización en tiempo real
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Activity className="size-4 text-[#ffb15c]" /> Online / Offline
-            </span>
-          </div>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/60">
+            <li className="inline-flex items-center gap-2">
+              <WifiOff className="size-4 text-fire-yellow" /> Funciona sin señal
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <ShieldCheck className="size-4 text-fire-yellow" /> Cifrado SSL/TLS y auditoría
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <Clock3 className="size-4 text-fire-yellow" /> Demo de {siteConfig.demoLength}
+            </li>
+          </ul>
         </div>
 
-        {/* App showcase */}
-        <div className="relative">
-          <div className="relative mx-auto max-w-[560px]">
-            <div className="ember-glow animate-glow-pulse absolute inset-0 -z-10 scale-110" />
+        {/* Producto en acción */}
+        <div className="relative lg:-mr-6">
+          <div className="ember-glow animate-glow-pulse absolute inset-6 -z-10" />
+          <LiveMonitor />
+          <div className="animate-float pointer-events-none absolute -right-4 -bottom-20 hidden w-32 rotate-[5deg] drop-shadow-[0_30px_50px_rgba(0,0,0,0.6)] sm:block xl:-right-16 xl:w-40">
             <Image
-              src="/pho.fw.png"
-              alt="Aplicación móvil Phoenix: agenda técnica, monitor y chat en el celular"
-              width={1100}
-              height={900}
-              className="animate-float h-auto w-full drop-shadow-[0_40px_80px_rgba(242,90,29,0.35)]"
-              priority
+              src="/media/app-orden.png"
+              alt="Orden de trabajo en la app móvil Phoenix"
+              width={900}
+              height={1600}
+              sizes="176px"
+              className="h-auto w-full rounded-[22px] border-[5px] border-[#0d0d0f]"
             />
-
           </div>
         </div>
       </div>
+
+      {/* Indicador de scroll */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-ink" />
     </section>
   )
 }

@@ -36,7 +36,8 @@ type Lead = {
   correo: string
   telefono: string
   pais: string
-  puesto: string
+  cargo: string
+  tecnicos: string
   mensaje: string
 }
 
@@ -48,7 +49,8 @@ async function sendEmail(lead: Lead) {
     ["Correo", lead.correo],
     ["Teléfono", lead.telefono],
     ["País", lead.pais],
-    ["Puesto", lead.puesto],
+    ["Cargo", lead.cargo],
+    ["Técnicos en campo", lead.tecnicos],
     ["Mensaje", lead.mensaje],
   ]
   const html = `
@@ -88,7 +90,13 @@ export async function POST(request: Request) {
 
   let data: Record<string, string>
   try {
-    data = await request.json()
+    const body = await request.json()
+    // Solo strings y con largo acotado
+    data = Object.fromEntries(
+      Object.entries(body ?? {})
+        .filter(([, v]) => typeof v === "string")
+        .map(([k, v]) => [k, (v as string).slice(0, 2000)]),
+    )
   } catch {
     return NextResponse.json({ error: "Cuerpo inválido" }, { status: 400 })
   }
@@ -101,7 +109,8 @@ export async function POST(request: Request) {
     correo: (data.correo ?? "").trim(),
     telefono: (data.telefono ?? "").trim(),
     pais: (data.pais ?? "").trim(),
-    puesto: (data.puesto ?? "").trim(),
+    cargo: (data.cargo ?? data.puesto ?? "").trim(),
+    tecnicos: (data.tecnicos ?? "").trim(),
     mensaje: (data.mensaje ?? "").trim(),
   }
 
