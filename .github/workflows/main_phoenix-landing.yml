@@ -1,5 +1,5 @@
-# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
-# More GitHub Actions for Azure: https://github.com/Azure/actions
+# Compila la landing (Next.js standalone) y la publica en Azure App Service: phoenix-landing
+# Docs: https://github.com/Azure/webapps-deploy
 
 name: Build and deploy Node.js app to Azure Web App - phoenix-landing
 
@@ -9,47 +9,67 @@ on:
       - 'main'
   workflow_dispatch:
 
+concurrency:
+  group: deploy-phoenix-landing
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read #This is required for actions/checkout
+      contents: read
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Node.js version
-        uses: actions/setup-node@v3
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '24.x'
+          cache: 'pnpm'
 
-      - name: npm install, build, and test
+      - name: Install and build
         run: |
-          npm install
-          npm run build --if-present
-          npm run test --if-present
+          pnpm install --frozen-lockfile
+          pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Package standalone server
+        run: |
+          cp -r public .next/standalone/public
+          mkdir -p .next/standalone/.next
+          cp -r .next/static .next/standalone/.next/static
+          # App Service define HOSTNAME con el id del contenedor; forzamos 0.0.0.0
+          mv .next/standalone/server.js .next/standalone/next-server.js
+          printf 'process.env.HOSTNAME = "0.0.0.0"\nrequire("./next-server.js")\n' > .next/standalone/server.js
+          cd .next/standalone && zip -qr ../../release.zip .
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: .
+          path: release.zip
 
   deploy:
     runs-on: ubuntu-latest
     needs: build
-    
+
     steps:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
           name: node-app
-      
+
       - name: 'Deploy to Azure Web App'
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'phoenix-landing'
           slot-name: 'Production'
-          package: .
+          package: release.zip
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_10C118F072E44F40A2013FD525676BE5 }}

@@ -6,7 +6,7 @@
 export const siteConfig = {
   name: "MegaLogic Phoenix",
   legalName: "MegaLogic-Phoenix, LLC",
-  url: "https://phoenix.megalogicphoenix.com",
+  url: "https://landing.phoenix.megalogic-phoenix.com",
   /** Enlace de Calendly o Google Calendar para agendar la demo. */
   calendarUrl: "",
   /** Video de 30 s del producto (YouTube embed o .mp4). Ej: https://www.youtube.com/embed/XXXX */
