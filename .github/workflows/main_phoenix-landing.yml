@@ -34,7 +34,8 @@ jobs:
 
       - name: Install and build
         run: |
-          pnpm install --frozen-lockfile
+          # node_modules plano: el standalone empaquetado no conserva los enlaces de pnpm
+          pnpm install --frozen-lockfile --config.node-linker=hoisted
           pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: 1
