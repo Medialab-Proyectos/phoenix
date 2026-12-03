@@ -44,10 +44,13 @@ jobs:
           cp -r public .next/standalone/public
           mkdir -p .next/standalone/.next
           cp -r .next/static .next/standalone/.next/static
+          # El servidor va en app/: App Service comprime y reubica el node_modules de la raíz,
+          # y el standalone necesita el suyo intacto junto a server.js
+          mkdir -p release
+          mv .next/standalone release/app
           # App Service define HOSTNAME con el id del contenedor; forzamos 0.0.0.0
-          mv .next/standalone/server.js .next/standalone/next-server.js
-          printf 'process.env.HOSTNAME = "0.0.0.0"\nrequire("./next-server.js")\n' > .next/standalone/server.js
-          cd .next/standalone && zip -qr ../../release.zip .
+          printf 'process.env.HOSTNAME = "0.0.0.0"\nprocess.chdir(__dirname + "/app")\nrequire("./app/server.js")\n' > release/server.js
+          cd release && zip -qr ../release.zip .
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -72,4 +75,6 @@ jobs:
           app-name: 'phoenix-landing'
           slot-name: 'Production'
           package: release.zip
+          type: zip
+          clean: true
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_10C118F072E44F40A2013FD525676BE5 }}
